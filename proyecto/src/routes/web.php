@@ -1,10 +1,16 @@
 <?php
+
+use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\UserController;
+use App\Models\Employee;
+use App\Models\Note;
+use Illuminate\Support\Facades\Route;
+
 Route::view('/', 'landing.index')->name('home');
 Route::view('/about', 'landing.about')->name('about');
 Route::view('/services', 'landing.services')->name('services');
 Route::view('/contact', 'landing.contact')->name('contact');
 
-use App\Models\Note;
 Route::get('/eliminar-nota', function () {
     $note = Note::first(); // Suponiendo que es la primera nota creada
     /** $note = Note::find(3); Si queremos acceder a un ID concreto */
@@ -15,9 +21,7 @@ Route::get('/eliminar-nota', function () {
     return 'No hay notas para eliminar';
 });
 
-use App\Models\Employee;
-
-    Route::get('/crear-empleado', function () {
+Route::get('/crear-empleado', function () {
     $employee = Employee::create([
         'emp_id' => 1001,
         'emp_firstname' => 'Ana',
@@ -29,4 +33,19 @@ use App\Models\Employee;
 
     return "Empleado creado correctamente. ID: {$employee->emp_id}";
 });
+
+Route::get('/create', [UserController::class, 'create'])->name('user.create');
+Route::get('/index_create', [UserController::class, 'index'])->name('user.index');
+Route::get('/filter', [UserController::class, 'filter'])
+    ->name('user.filter');
+
+Route::get('/employees/by-id', [EmployeeController::class, 'byId'])
+    ->name('employees.byId');
+Route::get('/employees/by-lastname', [EmployeeController::class, 'byLastName'])
+    ->name('employees.byLastName');
+Route::get('/employees/filter-letter', [EmployeeController::class, 'lastNameStartsWith'])
+    ->name('employees.starts');
+Route::get('/employees/filter-year', [EmployeeController::class, 'bornIn'])
+    ->name('employees.born');
+
 
