@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\StudentController;
 use App\Http\Controllers\UserController;
 use App\Models\Employee;
 use App\Models\Note;
@@ -48,4 +49,10 @@ Route::get('/employees/filter-letter', [EmployeeController::class, 'lastNameStar
 Route::get('/employees/filter-year', [EmployeeController::class, 'bornIn'])
     ->name('employees.born');
 
+Route::prefix('students')->name('students.')->group(function () {
+    Route::get('/by-id', [StudentController::class, 'byId'])->name('by-id');
+    Route::get('/by-lastname', [StudentController::class, 'byLastName'])->name('by-lastname');
+    Route::get('/filter-letter', [StudentController::class, 'startsWith'])->name('filter-letter');
+    Route::get('/filter-lastnames', [StudentController::class, 'inLastNames'])->name('filter-lastnames');
+});
 
