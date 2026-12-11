@@ -1,12 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
-</head>
-<body>
-    <h1>Bienvenido a nuestra página principal</h1>
-</body>
-</html>
+@extends('landing.layouts.landing')
+@section('title', 'Inicio')
+@section('header')
+    <h1>Práctico, tu herramienta para la búsqueda de FCTs</h1>
+    <img src="{{ asset('assets/images/practicas_imagen.png') }}" alt="practicas" width="128px">
+@endsection
+@section('content')
+    <p>Esta es la página de inicio.</p>
+@endsection
